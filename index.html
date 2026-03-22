@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build · Buy · Assemble — Guide de décision Finance | Essaddik Simou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0A2342;
+    --blue:    #1A5276;
+    --accent:  #2471A3;
+    --ice:     #EBF5FB;
+    --green:   #1A7A4A;
+    --green-l: #D5F5E3;
+    --red:     #B03A2E;
+    --red-l:   #FADBD8;
+    --amber:   #CA6F1E;
+    --amber-l: #FDEBD0;
+    --slate:   #566573;
+    --fog:     #F2F4F6;
+    --white:   #FFFFFF;
+    --ink:     #1C2833;
+    --rule:    #D5D8DC;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--fog);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 860px; margin: 0 auto; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 52px 52px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(36,113,163,0.18);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #7FB3D3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    color: var(--white);
+    line-height: 1.18;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    color: #7FB3D3;
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: #AED6F1;
+    max-width: 560px;
+    line-height: 1.55;
+    margin-bottom: 28px;
+  }
+  .hero-meta {
+    font-size: 12px;
+    color: #7FB3D3;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── KPI STRIP ── */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .kpi-cell {
+    padding: 20px 16px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: #7FB3D3;
+    display: block;
+  }
+  .kpi-lbl { font-size: 11px; color: #566573; line-height: 1.3; }
+
+  /* ── CONTENT WRAPPER ── */
+  .content { background: var(--white); padding: 0; }
+
+  /* ── SECTION HEADER ── */
+  .sec-header {
+    background: var(--navy);
+    padding: 14px 36px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .sec-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #7FB3D3;
+    flex-shrink: 0;
+  }
+  .sec-title { font-size: 14px; color: var(--white); font-weight: 600; }
+  .sec-sub { font-size: 11px; color: #7FB3D3; margin-top: 2px; }
+
+  /* ── BODY SECTIONS ── */
+  .section-body { padding: 32px 36px; }
+  .section-body + .sec-header { margin-top: 0; }
+
+  p { margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--ice);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 0 6px 6px 0;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--navy); }
+
+  .callout-warn {
+    background: var(--amber-l);
+    border-left-color: var(--amber);
+  }
+  .callout-success {
+    background: var(--green-l);
+    border-left-color: var(--green);
+  }
+
+  /* ── FLOW ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 24px 0;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    background: var(--ice);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    text-align: center;
+    flex: 1;
+    min-width: 90px;
+  }
+  .flow-step span { display: block; font-size: 18px; margin-bottom: 2px; }
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 18px;
+    padding: 0 4px;
+    flex-shrink: 0;
+  }
+  .flow-step strong { display: block; font-size: 11px; color: var(--slate); font-weight: 400; }
+
+  /* ── EXAMPLE BOX ── */
+  .example-box {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 24px 0;
+  }
+  .example-header {
+    background: var(--fog);
+    padding: 10px 18px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--slate);
+    border-bottom: 1px solid var(--rule);
+  }
+  .example-body { padding: 18px 20px; font-size: 14px; }
+  .example-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    margin-top: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .compare-col {
+    background: var(--white);
+    padding: 14px 16px;
+  }
+  .compare-col.bad { background: var(--red-l); }
+  .compare-col.good { background: var(--green-l); }
+  .compare-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    color: var(--slate);
+  }
+  .compare-col.bad .compare-label { color: var(--red); }
+  .compare-col.good .compare-label { color: var(--green); }
+  .compare-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .compare-detail { font-size: 12px; color: var(--slate); }
+
+  /* ── MATRIX ── */
+  .matrix-wrap { overflow-x: auto; margin: 0 -4px; }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .matrix thead th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 11px 14px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 12px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .matrix thead th:first-child { text-align: left; }
+  .matrix thead th:last-child { border-right: none; }
+  .matrix tbody tr:nth-child(even) td { background: var(--fog); }
+  .matrix tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    vertical-align: middle;
+  }
+  .matrix tbody td:last-child { border-right: none; }
+  .matrix tbody td:first-child { font-weight: 500; font-size: 12.5px; }
+  .matrix tbody td:not(:first-child) { text-align: center; }
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .pill.green { background: var(--green-l); color: var(--green); }
+  .pill.red   { background: var(--red-l);   color: var(--red); }
+  .pill.amber { background: var(--amber-l); color: var(--amber); }
+  .pill.grey  { background: var(--fog);     color: var(--slate); }
+
+  /* ── PROFILE CARDS ── */
+  .profile-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0; }
+  .profile-card {
+    border-radius: 8px;
+    padding: 16px 20px;
+    border-left: 4px solid;
+  }
+  .profile-card.green { background: var(--green-l); border-left-color: var(--green); }
+  .profile-card.amber { background: var(--amber-l); border-left-color: var(--amber); }
+  .profile-card.red   { background: var(--red-l);   border-left-color: var(--red); }
+  .profile-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .profile-card.green .profile-title { color: var(--green); }
+  .profile-card.amber .profile-title { color: var(--amber); }
+  .profile-card.red   .profile-title { color: var(--red); }
+  .profile-context { font-size: 13px; color: var(--slate); margin-bottom: 6px; }
+  .profile-reco { font-size: 13px; font-weight: 600; }
+  .profile-card.green .profile-reco { color: var(--green); }
+  .profile-card.amber .profile-reco { color: var(--amber); }
+  .profile-card.red   .profile-reco { color: var(--red); }
+
+  /* ── STACK TABLE ── */
+  table.stack {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+  .stack thead th {
+    background: var(--blue);
+    color: var(--white);
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stack tbody tr:nth-child(even) td { background: var(--fog); }
+  .stack tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    vertical-align: top;
+    font-size: 12.5px;
+  }
+  .stack tbody td:last-child { border-right: none; color: var(--amber); font-size: 12px; }
+  .stack td strong { color: var(--navy); }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+
+  /* ── DIVIDER ── */
+  hr.soft { border: none; border-top: 1px solid var(--rule); margin: 0; }
+
+  /* ══════════════════════════════════════════════
+     FORMULAIRE
+  ══════════════════════════════════════════════ */
+  .form-section {
+    background: var(--navy);
+    padding: 44px 36px 52px;
+  }
+  .form-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #7FB3D3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .form-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .form-intro {
+    font-size: 14px;
+    color: #AED6F1;
+    margin-bottom: 32px;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    height: 4px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: #7FB3D3;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: #7FB3D3;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 8px;
+  }
+
+  /* Form groups */
+  .form-group { margin-bottom: 28px; }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .form-label .req { color: #7FB3D3; font-weight: 400; font-size: 11px; margin-left: 4px; }
+  .form-hint { font-size: 12px; color: #7FB3D3; margin-bottom: 8px; margin-top: -4px; }
+
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.3); }
+  input:focus, select:focus, textarea:focus {
+    border-color: #7FB3D3;
+    background: rgba(255,255,255,0.11);
+  }
+  select { appearance: none; cursor: pointer; }
+  select option { background: var(--navy); color: var(--white); }
+
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .form-grid-2 { grid-template-columns: 1fr; } }
+
+  /* Radio groups */
+  .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .radio-group { grid-template-columns: 1fr; } }
+  .radio-option { display: none; }
+  .radio-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #AED6F1;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .radio-label:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.25);
+  }
+  .radio-option:checked + .radio-label {
+    background: rgba(127,179,211,0.18);
+    border-color: #7FB3D3;
+    color: var(--white);
+    font-weight: 600;
+  }
+  .radio-dot {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .radio-option:checked + .radio-label .radio-dot {
+    border-color: #7FB3D3;
+    background: #7FB3D3;
+    box-shadow: inset 0 0 0 3px var(--navy);
+  }
+
+  /* Checklist items */
+  .check-group { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .check-option { display: none; }
+  .check-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #AED6F1;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .check-label:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+  .check-option:checked + .check-label {
+    background: rgba(127,179,211,0.15);
+    border-color: #7FB3D3;
+    color: var(--white);
+  }
+  .check-box {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-option:checked + .check-label .check-box {
+    background: #7FB3D3;
+    border-color: #7FB3D3;
+  }
+  .check-option:checked + .check-label .check-box::after {
+    content: '✓';
+    font-size: 10px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* Section divider within form */
+  .form-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #7FB3D3;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    margin-bottom: 20px;
+    margin-top: 8px;
+  }
+
+  /* Score preview */
+  .score-preview {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 24px 0;
+    display: none;
+  }
+  .score-preview.visible { display: block; }
+  .score-preview-label { font-size: 12px; color: #7FB3D3; margin-bottom: 8px; }
+  .score-bar-wrap { background: rgba(255,255,255,0.1); border-radius: 4px; height: 8px; overflow: hidden; }
+  .score-bar { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+  .score-text { font-size: 13px; color: var(--white); font-weight: 600; margin-top: 10px; }
+  .score-detail { font-size: 12px; color: #AED6F1; margin-top: 4px; }
+
+  /* Submit button */
+  .btn-submit {
+    background: #7FB3D3;
+    color: var(--navy);
+    border: none;
+    border-radius: 6px;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .btn-submit:hover { background: #AED6F1; }
+  .btn-submit:active { transform: scale(0.99); }
+
+  /* Success message */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 48px 20px;
+  }
+  .form-success.visible { display: block; }
+  .success-icon { font-size: 48px; margin-bottom: 16px; }
+  .success-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .success-text { font-size: 14px; color: #AED6F1; max-width: 440px; margin: 0 auto; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    padding: 20px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-name { font-weight: 600; color: var(--white); font-size: 13px; }
+  .footer-links { font-size: 12px; color: var(--slate); }
+  .footer-links a { color: #7FB3D3; text-decoration: none; }
+  .footer-disclaimer { font-size: 11px; color: var(--slate); width: 100%; }
+
+  /* Print */
+  @media print {
+    .form-section { display: none; }
+    body { background: white; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero, .kpi-strip, .content, .form-section {
+    animation: fadeUp 0.5s ease both;
+  }
+  .kpi-strip { animation-delay: 0.1s; }
+  .content   { animation-delay: 0.15s; }
+  .form-section { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HERO ══════════════════════════════════════════════════════════ -->
+  <header class="hero">
+    <p class="hero-eyebrow">Guide de décision · Finance &amp; IT · 2026</p>
+    <h1>Build · Buy · <em>Assemble</em></h1>
+    <p class="hero-sub">
+      Le guide utile
+      avant de signer un devis à 80 000 € pour un portail de commande déployable en 3 semaines.
+    </p>
+    <p class="hero-meta">Essaddik Simou · Finance Transformation &amp; AI · linkedin.com/in/e-simou</p>
+  </header>
+
+  <!-- ══ KPI STRIP ════════════════════════════════════════════════════ -->
+  <div class="kpi-strip">
+    <div class="kpi-cell"><span class="kpi-num">3 sem.</span><span class="kpi-lbl">Délai de déploiement<br>du MVP OTC livré</span></div>
+    <div class="kpi-cell"><span class="kpi-num">&lt; 200 €</span><span class="kpi-lbl">TCO mensuel<br>de la stack complète</span></div>
+    <div class="kpi-cell"><span class="kpi-num">5 outils</span><span class="kpi-lbl">Assemblés,<br>pas codés de zéro</span></div>
+    <div class="kpi-cell"><span class="kpi-num">OTC ⇒ fin</span><span class="kpi-lbl">Commande → Paiement<br>→ SMS → Audit</span></div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── SECTION 01 ─────────────────────────────────────────────── -->
+    <div class="sec-header">
+      <div>
+        <span class="sec-num">01</span>
+        <span class="sec-title"> &nbsp;La preuve par l'exemple : un portail de commande complet en 3 semaines</span>
+        <div class="sec-sub">Un food truck solidaire comme cas d'école — même périmètre fonctionnel qu'un portail commande client CRM ou e-commerce B2B</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>
+        Pour valider la démarche, j'ai conçu et livré un portail de prise de commande complet pour un food truck solidaire (atelier d'insertion).
+        Le contexte est volontairement simple — mais les contraintes métier sont identiques à celles de tout portail commande client :
+        gestion de catalogue, sélection produit, paiement sécurisé, confirmation client, mise à jour de stock en temps réel, traçabilité complète.
+      </p>
+
+      <div class="flow">
+        <div class="flow-step"><span>🗂️</span>Menu &amp; stock<br><strong>temps réel</strong></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>🛒</span>Commande<br><strong>validée serveur</strong></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>💳</span>Paiement<br><strong>Stripe sécurisé</strong></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>📱</span>Confirmation<br><strong>+ SMS client</strong></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>🔒</span>Stock &amp; audit<br><strong>mis à jour</strong></div>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>Ce qui a été livré en production :</strong> anti-survente sur le stock, calcul des montants côté serveur
+        (anti-fraude), audit trail complet sur chaque transaction, notification SMS automatique, rollback applicatif en
+        cas d'incident — avec runbook opérationnel pour une équipe sans compétence technique.<br><br>
+        <strong>Stack :</strong> <span class="mono">Next.js · Supabase/PostgreSQL · Stripe · n8n · Twilio · Vercel</span>
+      </div>
+
+      <div class="example-box">
+        <div class="example-header">⚖️ Cas réel — Comparaison avec un module CRM / portail e-commerce éditeur (anonymisé)</div>
+        <div class="example-body">
+          <p style="font-size:13.5px;">
+            Un distributeur alimentaire régional a demandé à son éditeur CRM d'ajouter un portail de prise de commande en ligne
+            pour ses clients professionnels : catalogue produit, panier, paiement, confirmation, gestion de stock.
+            <strong>Périmètre fonctionnel identique au MVP livré.</strong>
+          </p>
+          <div class="example-compare">
+            <div class="compare-col bad">
+              <div class="compare-label">🔴 Module CRM / portail e-commerce — Devis reçu</div>
+              <div class="compare-val">85 000 €</div>
+              <div class="compare-detail">Licence + intégration + paramétrisation<br>Délai : 9 mois · Maintenance annuelle : 12 000 €</div>
+            </div>
+            <div class="compare-col good">
+              <div class="compare-label">🟢 Stack No-Code / Low-Code</div>
+              <div class="compare-val">&lt; 200 €/mois</div>
+              <div class="compare-detail">TCO tout compris · Déploiement : 3–4 semaines<br>Maintenance : zéro compétence technique requise</div>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--slate); margin-top:14px; margin-bottom:0;">
+            ⚠️ <strong>Note de transparence :</strong> ce périmètre couvre la <strong>prise de commande front-office</strong> (catalogue, paiement, confirmation, stock).
+            Il ne doit pas être confondu avec l'OTC Finance — facturation, comptabilisation AR, lettrage, cash application —
+            qui reste intégralement dans le périmètre de l'ERP et n'est pas comparable à ce MVP.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="soft">
+
+    <!-- ── SECTION 02 ─────────────────────────────────────────────── -->
+    <div class="sec-header">
+      <div>
+        <span class="sec-num">02</span>
+        <span class="sec-title"> &nbsp;La matrice Build / Buy / Assemble</span>
+        <div class="sec-sub">9 critères de décision — lecture en 2 minutes</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th style="width:26%; text-align:left;">Critère</th>
+              <th>Module ERP / EPM SaaS</th>
+              <th>Développement custom</th>
+              <th style="background:#1A5276;">Stack No-Code / Low-Code</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Délai de déploiement</td>
+              <td><span class="pill red">6 – 18 mois</span></td>
+              <td><span class="pill amber">3 – 12 mois</span></td>
+              <td><span class="pill green">2 – 8 semaines</span></td>
+            </tr>
+            <tr>
+              <td>Coût initial (CAPEX)</td>
+              <td><span class="pill red">40 K – 500 K€</span></td>
+              <td><span class="pill red">50 K – 300 K€</span></td>
+              <td><span class="pill green">5 K – 30 K€</span></td>
+            </tr>
+            <tr>
+              <td>TCO mensuel (OPEX)</td>
+              <td><span class="pill amber">3 K – 20 K€/mois</span></td>
+              <td><span class="pill amber">Maintenance élevée</span></td>
+              <td><span class="pill green">100 – 500 €/mois</span></td>
+            </tr>
+            <tr>
+              <td>Conformité réglementaire<br><small style="color:var(--slate)">SOX · FE2026 · IFRS</small></td>
+              <td><span class="pill green">Native ✓</span></td>
+              <td><span class="pill amber">À construire</span></td>
+              <td><span class="pill amber">Partielle ⚠</span></td>
+            </tr>
+            <tr>
+              <td>Volumétrie / scalabilité</td>
+              <td><span class="pill green">Illimitée ✓</span></td>
+              <td><span class="pill green">Sur mesure</span></td>
+              <td><span class="pill amber">PME / ETI &lt; 10K tx/j</span></td>
+            </tr>
+            <tr>
+              <td>Maintenance IT interne</td>
+              <td><span class="pill grey">Faible (éditeur)</span></td>
+              <td><span class="pill red">Élevée (équipe dev)</span></td>
+              <td><span class="pill green">Faible (no-code ops)</span></td>
+            </tr>
+            <tr>
+              <td>Intégration ERP existant</td>
+              <td><span class="pill green">Native ✓</span></td>
+              <td><span class="pill green">Sur mesure</span></td>
+              <td><span class="pill amber">Via API / webhooks</span></td>
+            </tr>
+            <tr>
+              <td>Personnalisation métier</td>
+              <td><span class="pill amber">Limitée (param.)</span></td>
+              <td><span class="pill green">Totale ✓</span></td>
+              <td><span class="pill green">Élevée (80% des cas)</span></td>
+            </tr>
+            <tr>
+              <td>Risque de lock-in éditeur</td>
+              <td><span class="pill red">Élevé ⚠</span></td>
+              <td><span class="pill green">Faible</span></td>
+              <td><span class="pill amber">Modéré</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr class="soft">
+
+    <!-- ── SECTION 03 ─────────────────────────────────────────────── -->
+    <div class="sec-header">
+      <div>
+        <span class="sec-num">03</span>
+        <span class="sec-title"> &nbsp;Quel profil d'entreprise pour quelle approche ?</span>
+        <div class="sec-sub">Guide de lecture rapide</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="profile-grid">
+        <div class="profile-card green">
+          <div class="profile-title">🟢 TPE / Startup — CA &lt; 20 M€</div>
+          <div class="profile-context">Besoins simples, budget serré, équipe IT réduite ou absente, croissance rapide.</div>
+          <div class="profile-reco">→ No-code / Low-code en premier réflexe. Time-to-value en semaines, pas en trimestres.</div>
+        </div>
+        <div class="profile-card amber">
+          <div class="profile-title">🟡 PME / ETI — CA 20 – 500 M€</div>
+          <div class="profile-context">Processus spécifiques, volume modéré, plusieurs intégrations, réglementation partielle.</div>
+          <div class="profile-reco">→ Arbitrage cas par cas. No-code viable sur les modules non-critiques. Module ERP sur les périmètres réglementaires (TVA, consolidation, SOX).</div>
+        </div>
+        <div class="profile-card red">
+          <div class="profile-title">🔴 Groupe / ETI internationale — CA &gt; 500 M€</div>
+          <div class="profile-context">Volumétrie élevée, multi-pays, reporting consolidé, conformité multi-référentiel obligatoire.</div>
+          <div class="profile-reco">→ Module ERP / EPM SaaS recommandé sur les flux financiers critiques. No-code acceptable sur les processus périphériques (alertes, reporting opérationnel, automatisations).</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="soft">
+
+    <!-- ── SECTION 04 ─────────────────────────────────────────────── -->
+    <div class="sec-header">
+      <div>
+        <span class="sec-num">04</span>
+        <span class="sec-title"> &nbsp;Stack no-code / low-code de référence par fonction Finance</span>
+        <div class="sec-sub">Outils testés en conditions réelles — TCO &lt; 300 €/mois</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th style="width:22%">Fonction Finance</th>
+            <th style="width:22%">Outil recommandé</th>
+            <th style="width:34%">Ce qu'il couvre</th>
+            <th style="width:22%">Limite à connaître</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>OTC — Commande &amp; Paiement</strong></td>
+            <td class="mono">Next.js + Stripe<br>+ Supabase</td>
+            <td>Commande, stock, paiement, confirmation, audit trail</td>
+            <td>Intégration ERP via API uniquement</td>
+          </tr>
+          <tr>
+            <td><strong>Automatisation &amp; Notifications</strong></td>
+            <td class="mono">n8n (ou Make)</td>
+            <td>Webhooks, mises à jour statut, SMS, alertes, relances</td>
+            <td>Montée en charge &gt; 10K tx/j</td>
+          </tr>
+          <tr>
+            <td><strong>Reporting &amp; Tableaux de bord</strong></td>
+            <td class="mono">Power BI / Metabase</td>
+            <td>KPIs Finance, suivi budget, écarts, drill-down</td>
+            <td>Pas de consolidation IFRS native</td>
+          </tr>
+          <tr>
+            <td><strong>Facturation &amp; FE2026</strong></td>
+            <td class="mono">Pennylane / Chorus Pro</td>
+            <td>Facture électronique conforme, archivage légal</td>
+            <td>Limité au périmètre France</td>
+          </tr>
+          <tr>
+            <td><strong>FP&amp;A léger / Budget PME</strong></td>
+            <td class="mono">Notion + Airtable<br>ou Google Sheets + Apps Script</td>
+            <td>Budget département, forecast glissant, suivi réel vs budget</td>
+            <td>Non adapté à consolidation groupe</td>
+          </tr>
+          <tr>
+            <td><strong>Relance Client (AR)</strong></td>
+            <td class="mono">n8n + Supabase<br>+ Twilio</td>
+            <td>Règles de relance automatiques, SMS/email, audit</td>
+            <td>Règles complexes nécessitent paramétrage</td>
+          </tr>
+          <tr>
+            <td><strong>Base de données &amp; MDM léger</strong></td>
+            <td class="mono">Supabase (PostgreSQL)</td>
+            <td>Référentiels clients/fournisseurs, audit trail, sécurité RLS</td>
+            <td>MDM groupe hors périmètre</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- ══ FORMULAIRE ═══════════════════════════════════════════════════ -->
+  <div class="form-section">
+
+    <div id="form-wrap">
+      <p class="form-eyebrow">Diagnostic personnalisé · 5 minutes</p>
+      <h2 class="form-title">Votre situation, votre réponse</h2>
+      <p class="form-intro">
+        Vous gérez un processus métier que votre ERP actuel couvre mal, trop lentement ou trop cher.
+        Dites-moi où vous en êtes. Je lis chaque réponse personnellement et reviens vers vous avec
+        une recommandation concrète — pas un email générique.
+      </p>
+
+      <div class="progress-label" id="progress-label">Avancement — 0 / 6 sections</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar"></div></div>
+
+      <form id="diagnostic-form" action="https://formspree.io/f/xpqyebez" method="POST">
+
+        <!-- ── IDENTITÉ ── -->
+        <p class="form-section-title" style="border-top:none; padding-top:0;">A · Vos coordonnées</p>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="prenom">Prénom &amp; Nom <span class="req">*</span></label>
+            <input type="text" id="prenom" name="nom_complet" placeholder="Claire Martin" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email professionnel <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="claire@entreprise.com" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="fonction">Fonction / Titre</label>
+            <input type="text" id="fonction" name="fonction" placeholder="Dir. Transformation, Resp. Opérationnel, DSI, DAF…">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="entreprise">Entreprise &amp; taille</label>
+            <input type="text" id="entreprise" name="entreprise" placeholder="Acme SAS — 200 pers.">
+          </div>
+        </div>
+
+        <!-- ── PROFIL ── -->
+        <p class="form-section-title">B · Votre profil d'entreprise</p>
+
+        <div class="form-group">
+          <label class="form-label">Taille de votre organisation <span class="req">*</span></label>
+          <div class="radio-group">
+            <input type="radio" name="taille" id="t1" value="TPE / Startup (< 20 M€ CA)" class="radio-option" required>
+            <label class="radio-label" for="t1"><span class="radio-dot"></span>TPE / Startup (&lt; 20 M€)</label>
+            <input type="radio" name="taille" id="t2" value="PME (20-100 M€ CA)" class="radio-option">
+            <label class="radio-label" for="t2"><span class="radio-dot"></span>PME (20 – 100 M€)</label>
+            <input type="radio" name="taille" id="t3" value="ETI (100-500 M€ CA)" class="radio-option">
+            <label class="radio-label" for="t3"><span class="radio-dot"></span>ETI (100 – 500 M€)</label>
+            <input type="radio" name="taille" id="t4" value="Groupe (> 500 M€ CA)" class="radio-option">
+            <label class="radio-label" for="t4"><span class="radio-dot"></span>Groupe (&gt; 500 M€)</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Secteur d'activité</label>
+          <select name="secteur">
+            <option value="" disabled selected>Choisir…</option>
+            <option>Industrie / Manufacturing</option>
+            <option>Distribution / Retail</option>
+            <option>Services B2B</option>
+            <option>Finance / Assurance</option>
+            <option>Santé / Pharma</option>
+            <option>Tech / Logiciel / SaaS</option>
+            <option>Secteur public / Associatif</option>
+            <option>Autre</option>
+          </select>
+        </div>
+
+        <!-- ── PROCESSUS ── -->
+        <p class="form-section-title">C · Le processus concerné</p>
+
+        <div class="form-group">
+          <label class="form-label">Quel processus Finance vous pose problème aujourd'hui ? <span class="req">*</span></label>
+          <div class="check-group" id="process-checks">
+            <input type="checkbox" name="processus[]" id="p1" value="OTC — Commande, facturation, encaissement" class="check-option">
+            <label class="check-label" for="p1"><span class="check-box"></span>OTC — Commande, facturation, encaissement</label>
+            <input type="checkbox" name="processus[]" id="p2" value="FP&A — Budget, forecast, reporting" class="check-option">
+            <label class="check-label" for="p2"><span class="check-box"></span>FP&amp;A — Budget, forecast, reporting de gestion</label>
+            <input type="checkbox" name="processus[]" id="p3" value="P2P — Achats, factures fournisseurs, paiements" class="check-option">
+            <label class="check-label" for="p3"><span class="check-box"></span>P2P — Achats, factures fournisseurs, paiements</label>
+            <input type="checkbox" name="processus[]" id="p4" value="R2R — Clôture, réconciliation, consolidation" class="check-option">
+            <label class="check-label" for="p4"><span class="check-box"></span>R2R — Clôture, réconciliation, consolidation</label>
+            <input type="checkbox" name="processus[]" id="p5" value="Relance client / Credit management" class="check-option">
+            <label class="check-label" for="p5"><span class="check-box"></span>Relance client / Credit management</label>
+            <input type="checkbox" name="processus[]" id="p6" value="Reporting exécutif / Tableaux de bord KPI" class="check-option">
+            <label class="check-label" for="p6"><span class="check-box"></span>Reporting exécutif / Tableaux de bord KPI</label>
+            <input type="checkbox" name="processus[]" id="p7" value="Facturation électronique FE2026" class="check-option">
+            <label class="check-label" for="p7"><span class="check-box"></span>Facturation électronique FE2026</label>
+            <input type="checkbox" name="processus[]" id="p8" value="Autre / Ne sais pas encore" class="check-option">
+            <label class="check-label" for="p8"><span class="check-box"></span>Autre / Je cherche encore à qualifier le besoin</label>
+          </div>
+        </div>
+
+        <!-- ── CONTEXTE ── -->
+        <p class="form-section-title">D · Votre contexte de décision</p>
+
+        <div class="form-group">
+          <label class="form-label">Avez-vous déjà reçu un devis d'un éditeur ERP / EPM pour ce besoin ?</label>
+          <div class="radio-group">
+            <input type="radio" name="devis_erp" id="d1" value="Oui, devis reçu > 50 K€" class="radio-option">
+            <label class="radio-label" for="d1"><span class="radio-dot"></span>Oui — devis &gt; 50 K€</label>
+            <input type="radio" name="devis_erp" id="d2" value="Oui, devis reçu < 50 K€" class="radio-option">
+            <label class="radio-label" for="d2"><span class="radio-dot"></span>Oui — devis &lt; 50 K€</label>
+            <input type="radio" name="devis_erp" id="d3" value="Non, pas encore" class="radio-option">
+            <label class="radio-label" for="d3"><span class="radio-dot"></span>Non, pas encore</label>
+            <input type="radio" name="devis_erp" id="d4" value="Déjà une solution en place, insatisfaisante" class="radio-option">
+            <label class="radio-label" for="d4"><span class="radio-dot"></span>Déjà une solution, pas satisfaisante</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Quel est votre délai de décision / déploiement souhaité ?</label>
+          <div class="radio-group">
+            <input type="radio" name="delai" id="del1" value="Urgent — < 1 mois" class="radio-option">
+            <label class="radio-label" for="del1"><span class="radio-dot"></span>Urgent — &lt; 1 mois</label>
+            <input type="radio" name="delai" id="del2" value="Court terme — 1 à 3 mois" class="radio-option">
+            <label class="radio-label" for="del2"><span class="radio-dot"></span>Court terme — 1 à 3 mois</label>
+            <input type="radio" name="delai" id="del3" value="Moyen terme — 3 à 12 mois" class="radio-option">
+            <label class="radio-label" for="del3"><span class="radio-dot"></span>Moyen terme — 3 à 12 mois</label>
+            <input type="radio" name="delai" id="del4" value="Long terme / Exploration — > 12 mois" class="radio-option">
+            <label class="radio-label" for="del4"><span class="radio-dot"></span>Long terme / Exploration</label>
+          </div>
+        </div>
+
+        <!-- ── CONTRAINTES ── -->
+        <p class="form-section-title">E · Vos contraintes clés</p>
+
+        <div class="form-group">
+          <label class="form-label">Quelles contraintes s'appliquent à votre périmètre ?<br><span class="req">(Cochez tout ce qui s'applique)</span></label>
+          <div class="check-group">
+            <input type="checkbox" name="contraintes[]" id="c1" value="Obligations SOX / audit externe" class="check-option">
+            <label class="check-label" for="c1"><span class="check-box"></span>Obligations SOX ou audit externe obligatoire</label>
+            <input type="checkbox" name="contraintes[]" id="c2" value="Multi-pays / reporting consolidé IFRS" class="check-option">
+            <label class="check-label" for="c2"><span class="check-box"></span>Multi-pays avec reporting consolidé IFRS</label>
+            <input type="checkbox" name="contraintes[]" id="c3" value="Intégration ERP native obligatoire" class="check-option">
+            <label class="check-label" for="c3"><span class="check-box"></span>Intégration ERP native obligatoire (pas d'API)</label>
+            <input type="checkbox" name="contraintes[]" id="c4" value="Volume > 10 000 transactions/jour" class="check-option">
+            <label class="check-label" for="c4"><span class="check-box"></span>Volume &gt; 10 000 transactions par jour</label>
+            <input type="checkbox" name="contraintes[]" id="c5" value="Données personnelles RGPD sensibles" class="check-option">
+            <label class="check-label" for="c5"><span class="check-box"></span>Données personnelles / RGPD sensibles</label>
+            <input type="checkbox" name="contraintes[]" id="c6" value="Aucune contrainte bloquante identifiée" class="check-option">
+            <label class="check-label" for="c6"><span class="check-box"></span>Aucune contrainte bloquante identifiée</label>
+          </div>
+        </div>
+
+        <!-- ── SCORE AUTO ── -->
+        <div class="score-preview" id="score-preview">
+          <div class="score-preview-label">📊 Orientation préliminaire — basée sur vos réponses</div>
+          <div class="score-bar-wrap"><div class="score-bar" id="score-bar"></div></div>
+          <div class="score-text" id="score-text"></div>
+          <div class="score-detail" id="score-detail"></div>
+        </div>
+
+        <!-- ── MESSAGE ── -->
+        <p class="form-section-title">F · Votre besoin en deux mots</p>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Décrivez brièvement votre situation ou votre question principale</label>
+          <p class="form-hint">Ce sera la base de mon retour personnalisé. Pas de jargon obligatoire — parlez-moi comme à un confrère.</p>
+          <textarea id="message" name="message" rows="4"
+            placeholder="Ex : On nous propose un module ERP à 120K€ pour automatiser nos relances clients. On a 3 mois pour décider. Je veux savoir si une alternative existe..."></textarea>
+        </div>
+
+        <!-- Hidden metadata -->
+        <input type="hidden" name="_subject" value="[Diagnostic Build/Buy/Assemble] Nouveau répondant">
+        <input type="hidden" name="_next" value="merci">
+        <input type="hidden" name="source" value="Artefact LinkedIn — Post 14 OTC No-Code">
+
+        <button type="submit" class="btn-submit" id="submit-btn">
+          Envoyer mon diagnostic — je vous réponds sous 48h
+        </button>
+
+        <p style="font-size:11px; color:rgba(255,255,255,0.35); text-align:center; margin-top:12px;">
+          Vos données sont utilisées exclusivement pour répondre à votre demande. Aucun démarchage commercial. Aucune revente.
+        </p>
+
+      </form>
+    </div><!-- /form-wrap -->
+
+    <!-- Success state -->
+    <div class="form-success" id="form-success">
+      <div class="success-icon">✅</div>
+      <h3 class="success-title">Diagnostic reçu — merci.</h3>
+      <p class="success-text">
+        Je lis chaque réponse et reviendrai vers vous avec une recommandation personnalisée sous 48h ouvrées.
+        Si votre besoin est urgent, écrivez-moi directement sur LinkedIn : linkedin.com/in/e-simou
+      </p>
+    </div>
+
+  </div><!-- /form-section -->
+
+  <!-- ══ FOOTER ════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div>
+      <div class="footer-name">Essaddik Simou</div>
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/e-simou">LinkedIn</a> ·
+        <a href="https://ai-augmented-finance-decision-cockp.vercel.app">Portfolio IA Finance</a> ·
+        essaddik.simou@icloud.com
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      Ce guide est fourni à titre informatif. Les estimations de coûts sont indicatives et dépendent du contexte de chaque organisation. Andrésy, Île-de-France · 2026
+    </div>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+// ── Progress bar & scoring ──────────────────────────────────────────────────
+const sections = ['nom_complet', 'taille', 'processus[]', 'devis_erp', 'delai', 'contraintes[]'];
+const totalSections = 6;
+
+function countCompleted() {
+  let done = 0;
+  // nom_complet
+  if (document.getElementById('prenom').value.trim()) done++;
+  // taille
+  if (document.querySelector('input[name="taille"]:checked')) done++;
+  // processus
+  if (document.querySelectorAll('input[name="processus[]"]:checked').length > 0) done++;
+  // devis
+  if (document.querySelector('input[name="devis_erp"]:checked')) done++;
+  // delai
+  if (document.querySelector('input[name="delai"]:checked')) done++;
+  // contraintes
+  if (document.querySelectorAll('input[name="contraintes[]"]:checked').length > 0) done++;
+  return done;
+}
+
+function computeScore() {
+  // Scoring: count "no-code favorable" signals
+  let noCodeScore = 0;
+  let erpScore = 0;
+
+  // Taille
+  const taille = document.querySelector('input[name="taille"]:checked');
+  if (taille) {
+    if (taille.value.includes('TPE')) { noCodeScore += 3; }
+    else if (taille.value.includes('PME')) { noCodeScore += 2; erpScore += 1; }
+    else if (taille.value.includes('ETI')) { noCodeScore += 1; erpScore += 2; }
+    else { erpScore += 3; }
+  }
+
+  // Contraintes bloquantes
+  const contraintes = document.querySelectorAll('input[name="contraintes[]"]:checked');
+  contraintes.forEach(c => {
+    if (c.value.includes('Aucune')) noCodeScore += 3;
+    else erpScore += 1.5;
+  });
+
+  // Délai
+  const delai = document.querySelector('input[name="delai"]:checked');
+  if (delai) {
+    if (delai.value.includes('Urgent') || delai.value.includes('1 à 3')) noCodeScore += 2;
+    else if (delai.value.includes('Long')) erpScore += 1;
+  }
+
+  const total = noCodeScore + erpScore;
+  if (total === 0) return null;
+
+  const noCodePct = Math.round((noCodeScore / total) * 100);
+
+  let color, text, detail;
+  if (noCodePct >= 65) {
+    color = '#1A7A4A';
+    text = '🟢 Profil favorable au No-Code / Low-Code';
+    detail = 'Votre contexte présente peu de contraintes bloquantes. Une stack no-code mérite d\'être sérieusement évaluée avant tout engagement éditeur.';
+  } else if (noCodePct >= 40) {
+    color = '#CA6F1E';
+    text = '🟡 Zone d\'arbitrage — analyse au cas par cas';
+    detail = 'Certaines contraintes peuvent orienter vers un module ERP. Un diagnostic précis permet d\'identifier les parties no-code des parties critiques.';
+  } else {
+    color = '#B03A2E';
+    text = '🔴 Module ERP / EPM SaaS probablement recommandé';
+    detail = 'Vos contraintes (volume, réglementation, intégration) orientent vers une solution éditeur. Le no-code peut rester pertinent sur les processus périphériques.';
+  }
+
+  return { pct: noCodePct, color, text, detail };
+}
+
+function updateUI() {
+  const done = countCompleted();
+  const pct = Math.round((done / totalSections) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `Avancement — ${done} / ${totalSections} sections`;
+
+  // Score
+  const score = computeScore();
+  const preview = document.getElementById('score-preview');
+  if (score && done >= 3) {
+    preview.classList.add('visible');
+    const bar = document.getElementById('score-bar');
+    bar.style.width = score.pct + '%';
+    bar.style.background = score.color;
+    document.getElementById('score-text').textContent = score.text;
+    document.getElementById('score-detail').textContent = score.detail;
+  } else {
+    preview.classList.remove('visible');
+  }
+}
+
+// Attach listeners
+document.querySelectorAll('input, select, textarea').forEach(el => {
+  el.addEventListener('change', updateUI);
+  el.addEventListener('input', updateUI);
+});
+
+// ── Form submission ─────────────────────────────────────────────────────────
+document.getElementById('diagnostic-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = 'Envoi en cours…';
+  btn.disabled = true;
+
+  try {
+    const data = new FormData(this);
+    const resp = await fetch(this.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (resp.ok) {
+      document.getElementById('form-wrap').style.display = 'none';
+      document.getElementById('form-success').classList.add('visible');
+    } else {
+      btn.textContent = 'Erreur — réessayez ou écrivez sur LinkedIn';
+      btn.disabled = false;
+    }
+  } catch(err) {
+    btn.textContent = 'Erreur réseau — réessayez';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
